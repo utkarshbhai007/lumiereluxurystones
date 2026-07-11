@@ -4,11 +4,11 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 2rem 0;
-  transition: padding 0.6s var(--ease-luxury),
-              background 0.6s var(--ease-luxury),
-              box-shadow 0.6s var(--ease-luxury),
-              border-color 0.6s var(--ease-luxury);
+  padding: 1.8rem 0;
+  transition: padding 0.5s var(--ease-luxury),
+              background 0.5s var(--ease-luxury),
+              box-shadow 0.5s var(--ease-luxury),
+              border-color 0.5s var(--ease-luxury);
   background: transparent;
   border-bottom: 1px solid transparent;
 }
@@ -17,19 +17,29 @@
   background: rgba(250, 249, 247, 0.90);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
           backdrop-filter: blur(20px) saturate(180%);
-  padding: 1.1rem 0;
+  padding: 0.9rem 0;
   box-shadow: 0 1px 0 var(--color-border-gold), 0 8px 32px rgba(0,0,0,0.06);
   border-bottom-color: var(--color-border-gold);
+}
+
+.header.menuOpen {
+  background: rgba(10, 8, 5, 0.98) !important;
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  border-bottom-color: rgba(201, 168, 76, 0.15);
 }
 
 /* Logo filter: white on dark hero, normal when scrolled */
 .logo {
   object-fit: contain;
-  transition: filter 0.6s var(--ease-luxury);
+  transition: filter 0.5s var(--ease-luxury);
   filter: brightness(0) invert(1);
 }
 .header.scrolled .logo {
   filter: none;
+}
+.header.menuOpen .logo {
+  filter: brightness(0) invert(1) !important;
 }
 
 /* Nav link colors */
@@ -67,11 +77,11 @@
 
 .navList {
   display: flex;
-  gap: 2.4rem;
+  gap: 2.2rem;
 }
 
 .navList li a {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 500;
@@ -92,18 +102,19 @@
 
 /* ─── Actions ─── */
 .actions {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 1.5rem;
 }
+@media (min-width: 1024px) { .actions { display: flex; } }
 
 .clientArea {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.4);
   color: rgba(255,255,255,0.88);
-  padding: 0.55rem 1.2rem;
+  padding: 0.5rem 1.1rem;
   transition: all 0.4s var(--ease-luxury);
 }
 .clientArea:hover {
@@ -113,7 +124,7 @@
 }
 
 .languages {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: rgba(255,255,255,0.7);
@@ -121,4 +132,107 @@
   align-items: center;
   gap: 0.5rem;
   transition: color 0.4s var(--ease-luxury);
+}
+
+/* ─── Hamburger ─── */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1010;
+}
+@media (min-width: 1024px) { .hamburger { display: none; } }
+
+.bar {
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  transition: transform 0.4s var(--ease-luxury),
+              opacity 0.4s var(--ease-luxury),
+              background-color 0.5s var(--ease-luxury);
+}
+.header.scrolled .bar {
+  background-color: var(--color-primary);
+}
+.header.menuOpen .bar {
+  background-color: #fff !important;
+}
+
+.barOpen1 { transform: translateY(7px) rotate(45deg); }
+.barOpen2 { opacity: 0; }
+.barOpen3 { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── Mobile Menu Drawer ─── */
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(10, 8, 5, 0.98);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 2rem;
+}
+
+.mobileMenuInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+}
+.mobileNavList a {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.3s ease;
+  letter-spacing: 0.05em;
+}
+.mobileNavList a:hover {
+  color: var(--color-accent);
+}
+
+.mobileActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.mobileClientArea {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  padding: 0.7rem 2rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+.mobileClientArea:hover {
+  background: var(--color-accent);
+  color: #000;
+}
+
+.mobileLanguages {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
 }
