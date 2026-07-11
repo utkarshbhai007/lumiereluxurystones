@@ -38,7 +38,7 @@ export default function ProductMarquee() {
         <div className={styles.marqueeTrack}>
           {duplicatedImages.map((img, i) => (
             <div key={i} className={styles.marqueeCard}>
-              <Image src={img.src} alt={img.title} fill sizes="450px" style={{ objectFit: 'cover' }} />
+              <Image src={img.src} alt={img.title} fill sizes="450px" placeholder="empty" quality={90} style={{ objectFit: 'cover' }} />
               <div className={styles.cardOverlay}>
                 <span className={styles.cardIndex}>{String(((i % images.length) + 1)).padStart(2, '0')}</span>
                 <div>
