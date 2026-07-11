@@ -1,66 +1,96 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import { motion } from 'framer-motion';
+import Hero from '../components/Hero';
+import ProductMarquee from '../components/ProductMarquee';
+import TrendingStones from '../components/TrendingStones';
+import TajMahalSection from '../components/TajMahalSection';
+import AboutBento from '../components/AboutBento';
+import ScatterSection from '../components/ScatterSection';
+import LuxuryReveal from '../components/LuxuryReveal';
+import Image from 'next/image';
+import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.main}>
+      <Hero />
+
+      {/* Product Slider */}
+      <ProductMarquee />
+
+      {/* Trending Stones */}
+      <TrendingStones />
+
+      {/* Scatter / Parallax Section */}
+      <ScatterSection />
+
+      {/* About Bento */}
+      <AboutBento />
+
+      {/* Heritage Section */}
+      <section className={`section-padding ${styles.heritageSection}`}>
+        <div className={`container ${styles.heritageContainer}`}>
+          <LuxuryReveal delay={0}>
+            <div className={styles.heritageLogo}>
+              <Image
+                src="/images/zucchi/lumiere logo.png"
+                alt="Lumiere Luxury Stones"
+                width={220}
+                height={74}
+              />
+            </div>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.15}>
+            <div className={styles.goldDivider} />
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.25}>
+            <h3>Our Heritage</h3>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.35}>
+            <p>
+              Our roots are in craftsmanship and a deep passion for natural stone.
+              We maintain the tradition, cultivating stones with care and reverence.
+              And just like a fine wine, nature takes its time — we are here to respect its process.
+            </p>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.45}>
+            <a href="#" className={styles.link}>Discover our story →</a>
+          </LuxuryReveal>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Taj Mahal Glassmorphism */}
+      <TajMahalSection />
+
+      {/* Newsletter */}
+      <section className={`section-padding ${styles.newsletterSection}`}>
+        <div className={`container ${styles.newsletterContainer}`}>
+          <LuxuryReveal>
+            <div className={styles.newsletterEyebrow}>
+              <span className={styles.eyebrowLine} />
+              Stay in touch
+              <span className={styles.eyebrowLine} />
+            </div>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.1}>
+            <h3>Follow our <em>journey</em></h3>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.2}>
+            <p>Receive curated updates on new collections, exclusive projects, and the world of luxury stone.</p>
+          </LuxuryReveal>
+          <LuxuryReveal delay={0.3}>
+            <form className={styles.newsletterForm}>
+              <div className={styles.inputGroup}>
+                <input type="text" id="newsletter-name" placeholder="Your name" required />
+              </div>
+              <div className={styles.inputGroup}>
+                <input type="email" id="newsletter-email" placeholder="Your e-mail" required />
+              </div>
+              <button type="submit" className={styles.submitBtn}>Subscribe</button>
+            </form>
+          </LuxuryReveal>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

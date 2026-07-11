@@ -1,0 +1,150 @@
+/* ─── TrendingStones ─── */
+.trendingSection {
+  background: linear-gradient(165deg, #1a1814 0%, #2a2620 50%, #1a1814 100%);
+  padding: 7rem 0 9rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle texture overlay */
+.trendingSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Ambient gold glow top */
+.trendingSection::after {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 200px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Header ─── */
+.titleContainer {
+  margin-bottom: 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+.eyebrowLine {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--color-accent);
+}
+
+.titleContainer h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.92);
+}
+.titleContainer h2 em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.titleContainer h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 300;
+  font-style: italic;
+  margin: 0;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.05em;
+}
+
+/* ─── Pills ─── */
+.pillGrid {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.pillWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.pillImage {
+  width: 170px;
+  height: 480px;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  transform: translateZ(0);   /* GPU layer — no blue cast */
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.15);
+  transition: transform 0.6s var(--ease-luxury), box-shadow 0.6s var(--ease-luxury);
+}
+.pillWrapper:hover .pillImage {
+  transform: translateY(-14px);
+  box-shadow: 0 45px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.4);
+}
+
+/* Sheen highlight */
+.pillSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.pillLabel {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.55);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  margin-top: 1.8rem;
+  height: 130px;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+.pillWrapper:hover .pillLabel { color: var(--color-accent); }
+
+@media (max-width: 992px) {
+  .pillImage { width: 130px; height: 380px; }
+  .pillGrid { gap: 1.4rem; }
+}
+@media (max-width: 768px) {
+  .pillGrid { gap: 1rem; }
+  .pillImage { width: 100px; height: 290px; }
+  .pillLabel { font-size: 0.9rem; height: 110px; }
+}

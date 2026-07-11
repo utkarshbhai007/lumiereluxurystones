@@ -1,0 +1,259 @@
+/* ─── Footer ─── */
+.footer {
+  background: #0e0d0b;
+  color: rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+/* ── Brand statement bar ── */
+.statementBar {
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 2.2rem 0;
+}
+
+.statementInner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.statementLine {
+  flex: 1;
+  height: 1px;
+  max-width: 200px;
+  background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.4));
+}
+.statementLine:last-child {
+  background: linear-gradient(to left, transparent, rgba(201, 168, 76, 0.4));
+}
+
+.statement {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.38);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.statement em {
+  color: var(--color-accent);
+  font-style: inherit;
+}
+
+/* ── Main grid ── */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  align-items: start;
+}
+
+/* ── Brand column ── */
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.logoWrap {
+  display: flex;
+}
+
+.footerLogo {
+  object-fit: contain;
+  object-position: left;
+  /* Invert to white on dark background */
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.tagline {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.35);
+  max-width: 280px;
+}
+
+/* Instagram link */
+.instaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+.instaLink:hover {
+  color: var(--color-accent);
+}
+
+.instaIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  flex-shrink: 0;
+}
+.instaLink:hover .instaIcon {
+  border-color: var(--color-accent);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+/* Stats row */
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statNum {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.statLbl {
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.statSep {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+/* ── Nav columns ── */
+.linksCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.colHeading {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--color-accent);
+  margin-bottom: 1.8rem;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.navLink {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+  display: inline-block;
+  position: relative;
+}
+.navLink:hover {
+  color: rgba(255, 255, 255, 0.85);
+  padding-left: 6px;
+}
+
+/* ── Bottom bar ── */
+.bottomDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 0;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 0;
+}
+
+.copyright {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.bottomLink {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.18);
+  transition: color 0.25s ease;
+  letter-spacing: 0.04em;
+}
+.bottomLink:hover { color: var(--color-accent); }
+
+.dot {
+  color: rgba(255, 255, 255, 0.1);
+  font-size: 0.8rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .brandCol {
+    grid-column: span 2;
+  }
+  .statementInner {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mainGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .brandCol {
+    grid-column: span 2;
+  }
+  .statement {
+    white-space: normal;
+    text-align: center;
+  }
+  .statementLine { display: none; }
+  .bottomBar {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+    padding: 1.2rem 0;
+  }
+}
